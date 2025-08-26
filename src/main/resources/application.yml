@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: langchain4j-demo
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/chat_memory_db
+  datasource:
+    url: jdbc:mysql://localhost:3306/guiguxiaozhi?useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowPublicKeyRetrieval=true&useSSL=false&allowMultiQueries=true&useJDBCCompliant
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key: ${DASH_SCOPE_API_KEY}
+      model-name: deepseek-v3
+      temperature: 0.9
+#  open-ai:
+#    chat-model:
+#      api-key: ${DEEP_SEEK_API_KEY}
+#      model-name: deepseek-chat
+#      log-requests: true
+#      log-responses: true
+#      base-url: https://api.deepseek.com/
+#      timeout: 60s
+  community:
+    dashscope:
+      chat-model:
+        api-key: ${DASH_SCOPE_API_KEY}
+        model-name: qwen-max
+      #集成阿里通义千问-通用文本向量-v3
+      embedding-model:
+        api-key: ${DASH_SCOPE_API_KEY}
+        model-name: text-embedding-v3
+      ##配置流式输出模型 为了流式输出
+      streaming-chat-model:
+        api-key: ${DASH_SCOPE_API_KEY}
+        model-name: qwen-plus
+logging:
+  level:
+    root: info
+    com.perry.langchain4j: debug
+    dev.langchain4j: debug
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
